@@ -20,8 +20,8 @@ def test_skill_count(skills_dir):
         d for d in skills_dir.iterdir()
         if d.is_dir() and (d / "SKILL.md").exists()
     )
-    assert len(dirs) == 1, (
-        f"Expected 1 skill, found {len(dirs)}: {[d.name for d in dirs]}"
+    assert len(dirs) == 2, (
+        f"Expected 2 skills (aleph-docs + doc-watch), found {len(dirs)}: {[d.name for d in dirs]}"
     )
 
 
@@ -48,3 +48,26 @@ def test_doc_watch_references_exist(skills_dir):
     expected = ["signals.md", "confidence-tiers.md", "watchables.md"]
     for name in expected:
         assert (refs_dir / name).exists(), f"Missing reference: {name}"
+
+
+def test_aleph_docs_skill_contract(skills_dir):
+    """aleph-docs stays within byte budgets, resolves all relative links, and avoids machine paths."""
+    import re
+
+    ad = skills_dir / "aleph-docs"
+    full = ad / "SKILL.md"
+    compact = ad / "SKILL-compact.md"
+    assert full.is_file() and compact.is_file()
+    full_text = full.read_text(encoding="utf-8")
+    compact_text = compact.read_text(encoding="utf-8")
+    assert len(full_text.encode("utf-8")) <= 6144
+    assert len(compact_text.encode("utf-8")) <= 2048
+    for token in ("watch", "audit", "generate", "drift-fix.sh", "interwatch:doc-watch", "interdoc:interdoc", "interscribe:interscribe"):
+        assert token in full_text, f"aleph-docs missing {token!r}"
+    for p in (full, compact):
+        txt = p.read_text(encoding="utf-8")
+        assert not re.search(r"/(?:home|Users|root)/[A-Za-z0-9._-]+/", txt)
+        for target in re.findall(r"\[[^\]]+\]\(([^)#]+)\)", txt):
+            if target.startswith(("http://", "https://", "mailto:")):
+                continue
+            assert (p.parent / target).resolve().is_file(), f"Broken link in {p.name}: {target}"
