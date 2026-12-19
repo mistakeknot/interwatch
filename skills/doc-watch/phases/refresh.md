@@ -17,7 +17,7 @@ Based on confidence assessment, take the appropriate action for each watchable.
 Each watchable has a `generator` field that specifies which plugin's skill to invoke:
 
 - `interpath:artifact-gen` — for product artifacts (roadmap, PRD, vision, changelog, status)
-- `interdoc:interdoc` — for code documentation (AGENTS.md)
+- `interwatch:aleph-docs` (`generate` mode) — for code documentation (AGENTS.md, CLAUDE.md)
 
 To invoke a generator, use the Skill tool:
 

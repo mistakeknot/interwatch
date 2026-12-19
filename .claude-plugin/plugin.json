@@ -15,6 +15,7 @@
     "monitoring"
   ],
   "skills": [
+    "./skills/aleph-docs",
     "./skills/doc-watch"
   ],
   "commands": [

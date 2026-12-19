@@ -44,7 +44,7 @@ Skill(skill: "[generator]", args: "[generator_args]")
 
 Common generators:
 - `interpath:artifact-gen` — product docs (roadmap, PRD, vision, changelog, status)
-- `interdoc:interdoc` — code documentation (AGENTS.md)
+- `interwatch:aleph-docs` — code documentation (AGENTS.md, `generate` mode)
 
 ### Step 4: Update State
 
