@@ -95,8 +95,8 @@ watchables:
 
   - name: agents-md
     path: AGENTS.md
-    generator: interdoc:interdoc
-    generator_args: {}
+    generator: interwatch:aleph-docs
+    generator_args: { mode: generate }
     signals:
       - type: file_renamed
         weight: 3
@@ -194,8 +194,8 @@ signal_templates:
       - { type: research_completed, weight: 1 }
       - { type: bead_reference_stale, weight: 3 }
   agents-md:
-    generator: interdoc:interdoc
-    generator_args: {}
+    generator: interwatch:aleph-docs
+    generator_args: { mode: generate }
     staleness_days: 14
     signals:
       - { type: file_renamed, weight: 3 }

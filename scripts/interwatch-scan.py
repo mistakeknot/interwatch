@@ -994,6 +994,7 @@ def detect_generators() -> dict[str, bool]:
     """Check which generators are available in the plugin cache."""
     cache_dir = Path.home() / ".claude" / "plugins" / "cache"
     available = {
+        "interwatch:aleph-docs": True,
         "interpath:artifact-gen": False,
         "interdoc:interdoc": False,
     }

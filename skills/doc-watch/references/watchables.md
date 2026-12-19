@@ -23,7 +23,7 @@ watchables:
 | Generator | Plugin | Produces |
 |-----------|--------|----------|
 | `interpath:artifact-gen` | interpath | Roadmap, PRD, Vision, Changelog, Status, CUJ |
-| `interdoc:interdoc` | interdoc | AGENTS.md, CLAUDE.md |
+| `interwatch:aleph-docs` | interwatch | AGENTS.md, CLAUDE.md (`generate` mode) |
 
 ## Built-in Watchables
 
