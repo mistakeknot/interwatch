@@ -499,7 +499,7 @@ class RecordRefreshNoopTests(unittest.TestCase):
 
             # File is unchanged → record_refresh should detect no-op
             result = subprocess.run(
-                ["python3", str(SCAN_PY), "--record-refresh", "doc"],
+                [sys.executable, str(SCAN_PY), "--record-refresh", "doc"],
                 cwd=str(tmp), capture_output=True, text=True, timeout=10,
             )
             self.assertEqual(result.returncode, 0, msg=result.stderr)
@@ -532,7 +532,7 @@ class RecordRefreshNoopTests(unittest.TestCase):
             (tmp / "doc.md").write_text("new content\n")
 
             result = subprocess.run(
-                ["python3", str(SCAN_PY), "--record-refresh", "doc"],
+                [sys.executable, str(SCAN_PY), "--record-refresh", "doc"],
                 cwd=str(tmp), capture_output=True, text=True, timeout=10,
             )
             self.assertEqual(result.returncode, 0, msg=result.stderr)
