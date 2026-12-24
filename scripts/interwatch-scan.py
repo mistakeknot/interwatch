@@ -417,7 +417,7 @@ def eval_brainstorm_created(doc_path: str, mtime: float) -> int:
 def eval_companion_extracted(doc_path: str, mtime: float) -> int:
     """Check for companion plugins not mentioned in doc."""
     companions = [
-        "interphase", "interline", "interflux", "interwatch", "interdoc",
+        "interphase", "interline", "pollard", "interwatch", "interdoc",
         "interpath", "interlock", "interslack", "interform", "intercraft",
         "interdev", "intercheck", "interject", "internext", "interpub",
         "intersearch", "tldr-swinton", "tool-time", "tuivision",
