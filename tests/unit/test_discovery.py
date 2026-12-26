@@ -282,3 +282,18 @@ def test_shipped_config_names_no_retired_generator(scan_module):
     assert entries
     for entry in entries:
         assert not (entry.get("generator") or "").startswith(scan_module.RETIRED_GENERATORS)
+
+
+def test_action_without_generator_is_report_only(scan_module, tmp_path, monkeypatch):
+    """No tier may recommend a refresh that nothing can do."""
+    (tmp_path / "doc.md").write_text("# Doc")
+    monkeypatch.chdir(tmp_path)
+    for tier, with_generator in (("Medium", "suggest-refresh"), ("High", "auto-refresh"), ("Certain", "auto-refresh-silent")):
+        monkeypatch.setattr(scan_module, "score_to_tier", lambda *a, _t=tier, **k: _t)
+        entry = {"name": "doc", "path": "doc.md", "signals": []}
+        assert scan_module.scan_watchable({**entry, "generator": "interdoc:interdoc"})["recommended_action"] == with_generator
+        for generator in (None, "", "interpath:artifact-gen"):
+            result = scan_module.scan_watchable({**entry, "generator": generator})
+            assert (result["recommended_action"], result["confidence"]) == ("report-only", tier)
+    monkeypatch.setattr(scan_module, "score_to_tier", lambda *a, **k: "Green")
+    assert scan_module.scan_watchable({"name": "doc", "path": "doc.md", "signals": [], "generator": None})["recommended_action"] == "none"

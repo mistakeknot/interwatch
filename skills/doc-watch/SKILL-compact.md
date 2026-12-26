@@ -67,7 +67,7 @@ The cooldown still applies after a no-op to prevent repeated refresh loops.
 
 - **scan** — run Steps 1-2 only (detect + assess, no refresh)
 - **status** — read `.interwatch/drift.json` and display last scan results
-- **refresh** — skip detection, invoke generator for a specific watchable directly
+- **refresh** — skip detection, invoke the generator of a specific watchable directly. No generator (empty, `null` or `interpath:...`, which is retired): report the drift and stop
 - **audit** — stranger-perspective correctness check (see `/interwatch:audit` command)
 
 ## Output Format

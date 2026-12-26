@@ -919,7 +919,10 @@ def scan_watchable(watchable: dict, baseline: dict | None = None) -> dict:
         }
 
     tier = score_to_tier(total_score, has_deterministic, stale)
+    generator = usable_generator(watchable.get("generator", ""))
     action = tier_to_action(tier)
+    if not generator and action != "none":
+        action = "report-only"  # nothing can refresh it
 
     return {
         "path": path,
@@ -929,7 +932,7 @@ def scan_watchable(watchable: dict, baseline: dict | None = None) -> dict:
         "stale": stale,
         "signals": signals,
         "recommended_action": action,
-        "generator": usable_generator(watchable.get("generator", "")),
+        "generator": generator,
         "generator_args": watchable.get("generator_args", {}),
     }
 

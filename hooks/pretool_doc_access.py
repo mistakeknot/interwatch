@@ -326,7 +326,12 @@ def decide(
 
     advisory = (
         f"INTERWATCH: '{name}' ({watchable.get('path')}) is at {confidence} drift "
-        f"(score={score}). Run /interwatch:refresh {name} when ready."
+        f"(score={score}). "
+        + (
+            f"Run /interwatch:refresh {name} when ready."
+            if generator
+            else "Nothing refreshes it automatically; tell the user if it matters here."
+        )
     )
 
     log_entry: dict | None = None

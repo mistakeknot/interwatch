@@ -29,7 +29,9 @@ For example, for AGENTS.md:
 Skill(skill: "interwatch:aleph-docs", args: "generate AGENTS.md")
 ```
 
-A watchable without a generator (`generator: null`), such as a roadmap, PRD or vision, is **report only** at every confidence: say which doc is out of date and which signals say so. Update it by hand only when the user asks.
+A watchable without a generator (`generator: null`), such as a roadmap, PRD or vision, is **report only** at every confidence, also in a forced refresh: say which doc is out of date and which signals say so. Update it by hand only when the user asks.
+
+**No generator, no refresh.** Take the generator from the scan (`.interwatch/drift.json` or `interwatch-scan.py`), not from the raw registry: a project may still name a retired one. A generator that is empty, `null` or starts with `interpath:` counts as none. Then report which signals say that the doc is out of date, and stop.
 
 ## Diff Review
 
@@ -76,6 +78,6 @@ A `no-op` outcome means the generator produced semantically identical output. Th
 
 When invoked with mode=refresh and a specific watchable name:
 1. Skip detection and assessment
-2. Invoke the generator directly. Without a generator, say so and stop.
+2. Invoke the generator directly, unless there is none (below)
 3. Apply the result
 4. Update state
