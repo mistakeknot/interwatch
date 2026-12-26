@@ -25,6 +25,8 @@ Then invoke the `doc-watch` skill in **refresh** mode with the specified watchab
 
 This bypasses detection and assessment — it directly invokes the generator for the specified doc.
 
+**No generator, no refresh.** Take the generator from the scan (`.interwatch/drift.json` or `interwatch-scan.py`), not from the raw registry: a project may still name a retired one. A generator that is empty, `null` or starts with `interpath:` counts as none. Then report which signals say that the doc is out of date, and stop.
+
 Use the Skill tool to invoke `interwatch:doc-watch` with the instruction: "Force refresh the [doc-name] watchable."
 
 Include "Record with --attempt-id [hook-supplied-id]" only when that originating

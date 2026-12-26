@@ -23,7 +23,7 @@ Resolve the installed skill symlink before loading `references/` or plugin scrip
 1. **Load Watchables:** Read [watchables.md](../doc-watch/references/watchables.md) and the repository's watchable registry (`config/watchables.yaml` or `.interwatch/watchables.yaml`).
 2. **Detect Drift:** Follow [detect.md](../doc-watch/phases/detect.md) (or run `scripts/interwatch-scan.py`) using [signals.md](../doc-watch/references/signals.md) to evaluate signal triggers since each doc's last update.
 3. **Assess Confidence:** Follow [assess.md](../doc-watch/phases/assess.md) and [confidence-tiers.md](../doc-watch/references/confidence-tiers.md) to compute confidence tiers.
-4. **Act by Tier** ([refresh.md](../doc-watch/phases/refresh.md)):
+4. **Act by Tier** ([refresh.md](../doc-watch/phases/refresh.md)). A doc without a generator (`null`, or a retired `interpath:...` that a registry still names) is report only at every tier:
    - **Certain:** Auto-refresh silently (respecting cooldown & daily budget); code docs (`AGENTS.md`) dispatch directly to **`interwatch:aleph-docs`** (`generate` mode).
    - **High:** Auto-refresh with a concise note.
    - **Medium:** Suggest refresh to the user before editing.

@@ -38,6 +38,10 @@ DRIFT_FILE = os.path.join(STATE_DIR, "drift.json")
 AUTOREFRESH_LOG = os.path.join(STATE_DIR, "auto-refresh.log")
 
 
+# Prefixes of generators whose plugin is retired.
+RETIRED_GENERATORS = ("interpath:",)
+
+
 def compute_content_hash(path: str) -> str:
     """Content fingerprint for a watchable path.
 
@@ -418,9 +422,7 @@ def eval_companion_extracted(doc_path: str, mtime: float) -> int:
     """Check for companion plugins not mentioned in doc."""
     companions = [
         "interphase", "interline", "pollard", "interwatch", "interdoc",
-        "interpath", "interlock", "interslack", "interform", "intercraft",
-        "interdev", "intercheck", "interject", "internext", "interpub",
-        "intersearch", "tldr-swinton", "tool-time", "tuivision",
+        "interform", "interdev", "internext", "intersearch", "tool-time",
     ]
     try:
         with open(doc_path) as f:
@@ -917,7 +919,10 @@ def scan_watchable(watchable: dict, baseline: dict | None = None) -> dict:
         }
 
     tier = score_to_tier(total_score, has_deterministic, stale)
+    generator = usable_generator(watchable.get("generator", ""))
     action = tier_to_action(tier)
+    if not generator and action != "none":
+        action = "report-only"  # nothing can refresh it
 
     return {
         "path": path,
@@ -927,9 +932,18 @@ def scan_watchable(watchable: dict, baseline: dict | None = None) -> dict:
         "stale": stale,
         "signals": signals,
         "recommended_action": action,
-        "generator": watchable.get("generator", ""),
+        "generator": generator,
         "generator_args": watchable.get("generator_args", {}),
     }
+
+
+def usable_generator(generator: str | None) -> str | None:
+    """Drop generators of retired plugins; projects may still name them.
+
+    Without a generator, a doc's drift is reported and nothing is refreshed.
+    Keep in sync with RETIRED_GENERATORS in hooks/pretool_doc_access.py.
+    """
+    return None if (generator or "").startswith(RETIRED_GENERATORS) else generator
 
 
 def load_config(config_path: str | None = None) -> dict:
@@ -995,7 +1009,6 @@ def detect_generators() -> dict[str, bool]:
     cache_dir = Path.home() / ".claude" / "plugins" / "cache"
     available = {
         "interwatch:aleph-docs": True,
-        "interpath:artifact-gen": False,
         "interdoc:interdoc": False,
     }
     if not cache_dir.exists():
@@ -1004,8 +1017,6 @@ def detect_generators() -> dict[str, bool]:
     for entry in cache_dir.iterdir():
         if not entry.is_dir():
             continue
-        if (entry / "interpath").exists():
-            available["interpath:artifact-gen"] = True
         if (entry / "interdoc").exists():
             available["interdoc:interdoc"] = True
 

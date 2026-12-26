@@ -43,7 +43,7 @@ def _make_config_with_templates():
                 ],
             },
             "vision": {
-                "generator": "interpath:artifact-gen",
+                "generator": "interdoc:interdoc",
                 "generator_args": {"type": "vision"},
                 "staleness_days": 30,
                 "signals": [
@@ -51,7 +51,7 @@ def _make_config_with_templates():
                 ],
             },
             "roadmap": {
-                "generator": "interpath:artifact-gen",
+                "generator": "interdoc:interdoc",
                 "generator_args": {"type": "roadmap"},
                 "staleness_days": 7,
                 "signals": [
@@ -266,3 +266,34 @@ def test_eval_roadmap_bead_coverage_graceful(scan_module):
     # should still gracefully return 0.
     result = scan_module.eval_roadmap_bead_coverage("/nonexistent/doc.md", 0)
     assert result == 0
+
+
+def test_retired_generator_is_dropped(scan_module):
+    """A project config that still names a retired plugin gets report-only docs."""
+    assert scan_module.usable_generator("interpath:roadmap") is None
+    assert scan_module.usable_generator("interpath:artifact-gen") is None
+    assert scan_module.usable_generator("interdoc:interdoc") == "interdoc:interdoc"
+    assert scan_module.usable_generator(None) is None
+
+
+def test_shipped_config_names_no_retired_generator(scan_module):
+    config = scan_module.load_plugin_config()
+    entries = [*config["watchables"], *config["signal_templates"].values()]
+    assert entries
+    for entry in entries:
+        assert not (entry.get("generator") or "").startswith(scan_module.RETIRED_GENERATORS)
+
+
+def test_action_without_generator_is_report_only(scan_module, tmp_path, monkeypatch):
+    """No tier may recommend a refresh that nothing can do."""
+    (tmp_path / "doc.md").write_text("# Doc")
+    monkeypatch.chdir(tmp_path)
+    for tier, with_generator in (("Medium", "suggest-refresh"), ("High", "auto-refresh"), ("Certain", "auto-refresh-silent")):
+        monkeypatch.setattr(scan_module, "score_to_tier", lambda *a, _t=tier, **k: _t)
+        entry = {"name": "doc", "path": "doc.md", "signals": []}
+        assert scan_module.scan_watchable({**entry, "generator": "interdoc:interdoc"})["recommended_action"] == with_generator
+        for generator in (None, "", "interpath:artifact-gen"):
+            result = scan_module.scan_watchable({**entry, "generator": generator})
+            assert (result["recommended_action"], result["confidence"]) == ("report-only", tier)
+    monkeypatch.setattr(scan_module, "score_to_tier", lambda *a, **k: "Green")
+    assert scan_module.scan_watchable({"name": "doc", "path": "doc.md", "signals": [], "generator": None})["recommended_action"] == "none"

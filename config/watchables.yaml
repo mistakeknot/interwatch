@@ -6,8 +6,8 @@
 watchables:
   - name: roadmap
     path: docs/roadmap.md
-    generator: interpath:artifact-gen
-    generator_args: { type: roadmap }
+    generator: null
+    generator_args: {}
     signals:
       - type: bead_closed
         weight: 2
@@ -37,8 +37,8 @@ watchables:
 
   - name: prd
     path: docs/PRD.md
-    generator: interpath:artifact-gen
-    generator_args: { type: prd }
+    generator: null
+    generator_args: {}
     signals:
       - type: component_count_changed
         weight: 3
@@ -56,8 +56,8 @@ watchables:
 
   - name: vision
     path: docs/vision.md
-    generator: interpath:artifact-gen
-    generator_args: { type: vision }
+    generator: null
+    generator_args: {}
     signals:
       - type: companion_extracted
         weight: 2
@@ -72,8 +72,8 @@ watchables:
 
   - name: cuj
     path: docs/cujs/
-    generator: interpath:artifact-gen
-    generator_args: { type: cuj }
+    generator: null
+    generator_args: {}
     signals:
       - type: bead_closed
         weight: 2
@@ -165,8 +165,8 @@ watchables:
 
 signal_templates:
   roadmap:
-    generator: interpath:artifact-gen
-    generator_args: { type: roadmap }
+    generator: null
+    generator_args: {}
     staleness_days: 7
     signals:
       - { type: bead_closed, weight: 2 }
@@ -177,8 +177,8 @@ signal_templates:
       - { type: bead_reference_stale, weight: 3 }
       - { type: bead_count_mismatch, weight: 3 }
   prd:
-    generator: interpath:artifact-gen
-    generator_args: { type: prd }
+    generator: null
+    generator_args: {}
     staleness_days: 14
     signals:
       - { type: component_count_changed, weight: 3 }
@@ -186,8 +186,8 @@ signal_templates:
       - { type: version_bump, weight: 2 }
       - { type: routing_override_applied, weight: 2 }
   vision:
-    generator: interpath:artifact-gen
-    generator_args: { type: vision }
+    generator: null
+    generator_args: {}
     staleness_days: 30
     signals:
       - { type: companion_extracted, weight: 2 }
@@ -204,8 +204,8 @@ signal_templates:
       - { type: commits_since_update, weight: 1, threshold: 20 }
       - { type: routing_override_applied, weight: 2 }
   cuj:
-    generator: interpath:artifact-gen
-    generator_args: { type: cuj }
+    generator: null
+    generator_args: {}
     staleness_days: 14
     signals:
       - { type: bead_closed, weight: 2 }

@@ -10,13 +10,13 @@ Confidence tiers determine the action taken when drift is detected.
 
 **Action:** Auto-refresh silently. The doc contains factual errors that can be corrected without judgment.
 
-**Example:** plugin.json says v0.6.5 but roadmap says v0.6.4.
+**Example:** plugin.json says v0.6.5 but AGENTS.md says v0.6.4.
 
 ### High (Orange)
 
 **When:** Multiple corroborating signals produce a drift score of 6+, OR doc exceeds staleness threshold.
 
-**Action:** Auto-refresh with brief note to user: "Refreshed docs/roadmap.md — 5 beads closed since last update, version bumped."
+**Action:** Auto-refresh with brief note to user: "Refreshed AGENTS.md — 3 files renamed since last update, version bumped."
 
 **Example:** 3 beads closed + 1 brainstorm created + doc is 10 days old.
 
