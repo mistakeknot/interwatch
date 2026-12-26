@@ -16,7 +16,6 @@ Based on confidence assessment, take the appropriate action for each watchable.
 
 Each watchable has a `generator` field that specifies which plugin's skill to invoke:
 
-- `interpath:artifact-gen` — for product artifacts (roadmap, PRD, vision, changelog, status)
 - `interwatch:aleph-docs` (`generate` mode) — for code documentation (AGENTS.md, CLAUDE.md)
 
 To invoke a generator, use the Skill tool:
@@ -25,10 +24,12 @@ To invoke a generator, use the Skill tool:
 Skill(skill: "[generator]", args: "[generator_args]")
 ```
 
-For example, for a roadmap watchable:
+For example, for AGENTS.md:
 ```
-Skill(skill: "interpath:artifact-gen", args: "Generate a roadmap artifact")
+Skill(skill: "interwatch:aleph-docs", args: "generate AGENTS.md")
 ```
+
+A watchable without a generator (`generator: null`), such as a roadmap, PRD or vision, is **report only** at every confidence: say which doc is out of date and which signals say so. Update it by hand only when the user asks.
 
 ## Diff Review
 
@@ -75,6 +76,6 @@ A `no-op` outcome means the generator produced semantically identical output. Th
 
 When invoked with mode=refresh and a specific watchable name:
 1. Skip detection and assessment
-2. Invoke the generator directly
+2. Invoke the generator directly. Without a generator, say so and stop.
 3. Apply the result
 4. Update state

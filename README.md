@@ -12,7 +12,7 @@ When drift is detected, interwatch acts based on confidence:
 - **Medium**: suggests a refresh (might be intentional drift, you decide)
 - **Low**: reports only (could be noise)
 
-It delegates the actual regeneration to the right tool: interpath for product artifacts (roadmaps, PRDs), interdoc for code documentation. interwatch knows *what's* stale; the generators know how to fix it.
+It delegates the actual regeneration to the right tool: interdoc for code documentation. Product docs (roadmaps, PRDs) have no generator, so it only reports them. interwatch knows *what's* stale; the generators know how to fix it.
 
 ## Installation
 

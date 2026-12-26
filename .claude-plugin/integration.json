@@ -2,8 +2,7 @@
   "name": "interwatch",
   "companions": {
     "recommended": [
-      "interdoc",
-      "interpath"
+      "interdoc"
     ],
     "optional": []
   }

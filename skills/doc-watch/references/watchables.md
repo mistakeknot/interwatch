@@ -22,7 +22,7 @@ watchables:
 
 | Generator | Plugin | Produces |
 |-----------|--------|----------|
-| `interpath:artifact-gen` | interpath | Roadmap, PRD, Vision, Changelog, Status, CUJ |
+| `null` | none | Nothing: roadmap, PRD, vision, CUJ and others are reported only |
 | `interwatch:aleph-docs` | interwatch | AGENTS.md, CLAUDE.md (`generate` mode) |
 
 ## Built-in Watchables
@@ -57,7 +57,7 @@ Templates define what signals apply to each doc type:
 ```yaml
 signal_templates:
   roadmap:
-    generator: interpath:artifact-gen
+    generator: null
     staleness_days: 7
     signals: [bead_closed(2), version_bump(3), ...]
 ```

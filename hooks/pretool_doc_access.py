@@ -45,6 +45,7 @@ PROJECT_CONFIG = "project.yaml"
 DEFAULT_DAILY_CAP = 5
 DEFAULT_COOLDOWN_HOURS = 24
 
+RETIRED_GENERATORS = ("interpath:",)  # keep in sync with scripts/interwatch-scan.py
 ADVISORY_TIERS = {"Medium", "High", "Certain"}
 AUTOFIRE_TIERS = {"Certain"}
 
@@ -319,6 +320,8 @@ def decide(
 
     score = watchable.get("score", 0)
     generator = watchable.get("generator")
+    if (generator or "").startswith(RETIRED_GENERATORS):
+        generator = None  # an older drift.json may still name it
     tool_name = payload.get("tool_name", "?")
 
     advisory = (

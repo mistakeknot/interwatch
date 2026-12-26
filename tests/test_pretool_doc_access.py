@@ -52,7 +52,7 @@ def _drift(watchables: dict) -> dict:
     }
 
 
-def _watchable(path: str, confidence: str, score: int = 1, generator: str | None = "interpath:roadmap") -> dict:
+def _watchable(path: str, confidence: str, score: int = 1, generator: str | None = "interdoc:interdoc") -> dict:
     return {
         "path": path,
         "exists": True,
@@ -196,6 +196,13 @@ class DecideUnitTests(unittest.TestCase):
         # vision still fires
         out2, log2 = hook.decide(self._payload(str(self.cwd / "docs/vision.md")), drift, cfg, [], now=self.now)
         self.assertEqual(log2["outcome"], "fired")
+
+    def test_certain_with_a_retired_generator_does_not_fire(self) -> None:
+        # An older drift.json still names it.
+        drift = _drift({"roadmap": _watchable("docs/roadmap.md", "Certain", generator="interpath:roadmap")})
+        out, log = hook.decide(self._payload(str(self.cwd / "docs/roadmap.md")), drift, {}, [], now=self.now)
+        self.assertEqual(log["outcome"], "no_generator")
+        self.assertNotIn("AUTO-FIRE", out["hookSpecificOutput"]["additionalContext"])
 
     def test_certain_without_generator_does_not_fire(self) -> None:
         drift = _drift({"orphan": _watchable("docs/orphan.md", "Certain", generator=None)})
